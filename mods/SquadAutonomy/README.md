@@ -90,3 +90,19 @@ The main AUT button opens on the squad of the selected player character. Observe
 Pack animals. Open trade with a human speaker, then select a nearby pack animal with a fitted backpack while the shop is open. Enable autonomy on the animal's squad for automatic purchases and sales.
 
 In multiplayer the server checks each open shop against the player's squad permissions. Auto-trade uses the server shopping list and issues at most one automatic order per faction every 30 ticks.
+
+## Trade Runner (single player)
+
+1. Give the squad a unique name and enable autonomy. Assign a production job to its leader, for example operating a Grog Machine.
+2. In Squad Autonomy → Shopping, enable **Trade Runner** and **Auto sell**. Set **Runner squad** to that exact name.
+3. Put `Grog` or `42311-changes_otto.mod` in **Sell list**. Separate products with semicolons. The shopping list protects items even when Auto shopping is off.
+
+The leader sells carried products first. Otherwise they take up to 10 units from one stack in owned storage or a machine output within 500 game units. Keep the leader near the workshop and leave room in their inventory. The runner tries nearby loaded NPC shops within **Runner range** (default 5000), including bars. The normal trade window may appear briefly. The runner returns to the departure point with any unsold goods and resumes existing jobs. Routes are temporary and re-evaluated after loading. The setting is off by default.
+
+Observed on 0.59.2 with Grog Barrels, a Grog Machine and two NPC bar templates. Multiplayer retains open-window auto sales only.
+
+### Quick check with Grog
+
+1. Put a few units of Grog in your own Grog Barrels near the leader. Have a reachable NPC bar within range and close any open trade screen.
+2. Unpause. Leave the leader free of manual orders. Watch the barrel count, the leader's inventory and your Cats. No manual trade is needed.
+3. Leave the Grog Machine supplied. Confirm that the leader returns to work and delivers a newly produced unit. If another shop is closer, the runner may visit it first.

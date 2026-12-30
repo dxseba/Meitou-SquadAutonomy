@@ -122,6 +122,15 @@ public sealed class SquadAutonomyMod : IMod
 /// </summary>
 public sealed class AutonomySettings
 {
+    [Setting("Trade Runner", SubGroup = "Shopping", Hint = "Single player. Enable Auto sell, set the Sell list and name one autonomous squad. Its leader collects goods and returns after trading.")]
+    public bool TradeRunner { get; set; }
+
+    [Setting("Runner squad", SubGroup = "Shopping", Hint = "Exact unique squad name. The leader uses nearby owned storage and production outputs.", MaxLength = 100)]
+    public string RunnerSquad { get; set; } = "";
+
+    [Setting("Runner range", SubGroup = "Shopping", Hint = "Maximum distance to a loaded trader in game units.", Min = 100, Max = 20000)]
+    public int RunnerRange { get; set; } = 5000;
+
     [Setting("Auto sell", SubGroup = "Shopping", Hint = "Sell listed loose items at an open NPC shop. Never sells equipped gear, bags or stolen items.")]
     public bool AutoSell { get; set; }
 

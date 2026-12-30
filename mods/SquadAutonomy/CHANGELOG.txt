@@ -1,3 +1,12 @@
+Squad Autonomy 1.3.0 - Trade Runner (single player)
+- Assign a production job to an autonomous squad leader. In Shopping enable Trade Runner and Auto sell, enter the exact Runner squad name and add Grog to Sell list. Keep it off Shopping list.
+- Collect listed products from owned storage or machine output, sell at nearby NPC shops, try another merchant if funds run out and return to work.
+- Tested Grog production and deliveries to two bars on Meitou 0.59.2. Includes Russian settings, instructions and source.zip.
+
+SquadAutonomy 1.2.4 - Exclude City Builder residents and independent squads from autonomy controls. Protect these squads from saved plans and co-op requests. Tested resident filtering after two imports on Meitou 0.59.2. Source code included.
+
+RU beta 4 - Russian interface and messages (beta). Select Russian in the Meitou launcher and restart. English fallback for untranslated text. Includes source code. AI-assisted translation.
+
 SquadAutonomy 1.2.3 - MeitouClient 0.59.2
 - Guard gate now adds flank posts for squads larger than five. Clear conflicting Follow jobs if a member leaves the gate.
 

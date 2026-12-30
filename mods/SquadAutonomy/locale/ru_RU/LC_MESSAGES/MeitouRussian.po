@@ -324,3 +324,21 @@ msgstr "Охрана здания"
 
 msgid "Guard town"
 msgstr "Охрана города"
+
+msgid "Trade Runner"
+msgstr "Торговый курьер"
+
+msgid "Single player. Enable Auto sell, set the Sell list and name one autonomous squad. Its leader collects goods and returns after trading."
+msgstr "Одиночная игра. Включите автопродажу, заполните список продаж и укажите один автономный отряд. Его командир заберёт товары и вернётся после торговли."
+
+msgid "Runner squad"
+msgstr "Отряд курьера"
+
+msgid "Exact unique squad name. The leader uses nearby owned storage and production outputs."
+msgstr "Укажите точное и уникальное название отряда. Командир забирает товары с ближайших складов и станков игрока."
+
+msgid "Runner range"
+msgstr "Дальность поездки"
+
+msgid "Maximum distance to a loaded trader in game units."
+msgstr "Максимальное расстояние до торговца в загруженной области мира в игровых единицах."

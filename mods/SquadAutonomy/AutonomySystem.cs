@@ -56,7 +56,7 @@ sealed record AutonomyView(IReadOnlyList<SquadRow> Squads, int Hour, string? Ins
 /// the desire filter (<see cref="AutonomyDesire"/>, registered with the chooser), the bed filter and the job score filter
 /// (<see cref="AutonomyChoices"/>). Messages go through the mod's catalogues (<paramref name="tr"/>).
 /// </summary>
-sealed class AutonomySystem(string modId, PopulationData population, GameDatabase data, Action<SimCommand> enqueue, Func<string, string> tr)
+sealed partial class AutonomySystem(string modId, PopulationData population, GameDatabase data, Action<SimCommand> enqueue, Func<string, string> tr)
     : ISnapshotSource, IChooserOwner, IWorldReady, IModSaveData, IBedFilter, IJobScoreFilter
 {
     /// <summary>
@@ -168,6 +168,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
         foreach (var order in _orders) Apply(world, order);
         _orders.Clear();
 
+        if (_route != null) CheckArrival(world);
         if (!changed && world.Tick % 30 != 0) return;
 
         Schedule(world);
@@ -179,11 +180,13 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
     void Shop(World world)
     {
         var settings = SquadAutonomyMod.Settings;
+        if (!settings.TradeRunner || !settings.AutoSell || string.IsNullOrWhiteSpace(settings.SellList)) _route = null;
         if ((!settings.AutoShop || string.IsNullOrWhiteSpace(settings.ShoppingList)) &&
             (!settings.AutoSell || string.IsNullOrWhiteSpace(settings.SellList))) return;
         var trading = world.Systems.OfType<Meitou.Simulation.Trading.TradeSystem>().FirstOrDefault();
         if (trading is null) return;
 
+        if (world.Players.Seats.Count == 1 && RunTradeRoute(world, trading, settings)) return;
         // Shared wallets must not spend the same reserve twice in one tick.
         var seats = world.Players.Seats;
         HashSet<int>? used = null;
@@ -220,7 +223,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
                     || item.UnitPrice > trade.ShopMoney || !sell.Any(Matches) || buy.Keys.Any(Matches)) continue;
                 return new Meitou.Simulation.Trading.SellItem(item.Token, 1) { Tick = world.Tick + 1, From = trade.Customer };
 
-                bool Matches(string key) => item.Record == key || item.Name.Equals(key, StringComparison.OrdinalIgnoreCase);
+                bool Matches(string key) => ProductMatches(item.Record, item.Name, key);
             }
         }
         if (!settings.AutoShop) return null;
