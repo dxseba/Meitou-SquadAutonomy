@@ -1,0 +1,1 @@
+SquadAutonomy 1.2.4 - Exclude City Builder residents and independent squads from autonomy controls. Protect these squads from saved plans and co-op requests. Tested resident filtering after two imports on Meitou 0.59.2. Source code included.

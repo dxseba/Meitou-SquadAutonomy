@@ -30,7 +30,7 @@ static class SquadNetwork
             SquadPlanOrder p => p.SquadId, SquadHomeOrder h => h.SquadId, AutonomySwitchOrder s => s.SquadId, _ => -1
         };
         if (id < 0 || world.Squads.Find(id) is not { } squad || squad.Faction != seat.Faction.Index
-            || !seat.Faction.Roles.MayControl(id, seat.MemberKey)) return false;
+            || !AutonomySystem.Manageable(squad) || !seat.Faction.Roles.MayControl(id, seat.MemberKey)) return false;
         if (request is not SquadPlanOrder plan) return true;
         return plan.Packages is { Count: <= 32 } && plan.Packages.All(p => p.Priority is >= 0 and <= 5 && s_allowed.Contains(p.Id))
             && (plan.Rest is null || s_allowed.Contains(plan.Rest))

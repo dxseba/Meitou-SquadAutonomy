@@ -97,6 +97,12 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
 
     public string ModId => modId;
 
+    // City Builder tags residents before the engine applies their independent flag.
+    // The tag survives a manual toggle and also protects imported residents.
+    internal static bool Manageable(Squad squad) =>
+        !squad.Independent && !squad.ModTags.ContainsKey("dxseba.citybuilder") &&
+        (string.IsNullOrEmpty(squad.AutonomyOwner) || squad.AutonomyOwner == "dxseba.squadautonomy");
+
     /// <summary>
     /// The window's view; null before the first publish.
     /// </summary>
@@ -105,7 +111,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
     object? ISnapshotSource.Publish(World world) =>
         world.Players.Seats.Count < 2 ? null :
         world.Players.Mode == Simulation.Player.PlayerMode.SharedCoop ? View :
-        new AutonomyView(world.Players.Factions.SelectMany(f => SquadManagement.PlayerSquads(world, f))
+        new AutonomyView(world.Players.Factions.SelectMany(f => SquadManagement.PlayerSquads(world, f)).Where(Manageable)
             .Select(s => new SquadRow(s.Id, "", s.Autonomous, null, "", "", false, null, _revisions.GetValueOrDefault(s.Id), _plans.ContainsKey(s.Id))).ToArray(), Hour(world), null);
 
     // Native orders are evaluated against the issuing seat's faction.
@@ -189,7 +195,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
                 !world.Characters.TryResolveNext(trade.Trader, out int trader) ||
                 world.Characters.Cold(trader) is not { IsPlayer: false } seller || seller.Faction == seat.Faction.Index) continue;
             var party = world.Squads.All.FirstOrDefault(squad => squad.Faction == seat.Faction.Index &&
-                squad.Autonomous && squad.AutonomyOwner == modId && squad.Members.Contains(trade.Customer));
+                Manageable(squad) && squad.Autonomous && squad.AutonomyOwner == modId && squad.Members.Contains(trade.Customer));
             if (party is null || (seat.Id != 0 && !seat.Faction.Roles.MayControl(party.Id, seat.MemberKey))) continue;
             if (ShopOrder(world, trade, party) is not { } order) continue;
             if (seats.Count == 1) { enqueue(order); return; }
@@ -291,13 +297,13 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
         if (order.Seat != 0 && !SquadNetwork.Allowed(world, order)) return;
         switch (order)
         {
-            case SquadPlanOrder plan when world.Squads.Find(plan.SquadId) is { } squad:
+            case SquadPlanOrder plan when world.Squads.Find(plan.SquadId) is { } squad && Manageable(squad):
                 SetPlan(world, squad, plan);
                 break;
-            case SquadHomeOrder home when world.Squads.Find(home.SquadId) is { } squad:
+            case SquadHomeOrder home when world.Squads.Find(home.SquadId) is { } squad && Manageable(squad):
                 Home(world, squad, home.Clear, home.Work, world.Players.SeatOf(home) is { } seat ? seat.InspectedBuilding ?? seat.OpenContainer : null);
                 break;
-            case AutonomySwitchOrder change when world.Squads.Find(change.SquadId) is { } squad:
+            case AutonomySwitchOrder change when world.Squads.Find(change.SquadId) is { } squad && Manageable(squad):
                 if (change.On && _plans.TryGetValue(squad.Id, out var saved)) EnsureWorkTown(world, squad, saved);
                 Send(world, squad, new SetSquadAutonomy(squad.Id, change.On, Owner: modId) { Tick = world.Tick + 1 });
                 world.Post(squad.Name + (change.On ? ": Autonomy enable" : ": Autonomy disable"));
@@ -406,7 +412,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
         int hour = Hour(world);
         foreach (var (id, plan) in _plans.OrderBy(p => p.Key))
         {
-            if (world.Squads.Find(id) is not { Autonomous: true } squad) continue;
+            if (world.Squads.Find(id) is not { Autonomous: true } squad || !Manageable(squad)) continue;
 
             var wanted = Wanted(plan, hour);
             if (wanted.Count > 0) Bring(world, squad, wanted);
@@ -474,7 +480,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
         var rules = new Dictionary<CharacterId, MemberRule>();
         foreach (var (id, plan) in _plans.OrderBy(p => p.Key))
         {
-            if (world.Squads.Find(id) is not { Autonomous: true } squad) continue;
+            if (world.Squads.Find(id) is not { Autonomous: true } squad || !Manageable(squad)) continue;
 
             bool leaderInBed = table.TryResolveNext(squad.Leader, out int slot) && table.Cold(slot) is { InSomething: HeldState.Bed };
             bool relaxing = MemberStates.GoalOf(world, squad.Leader) == TaskType.RelaxInTownPackage;
@@ -568,7 +574,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
     /// </summary>
     AutonomyView Publish(World world)
     {
-        var rows = SquadManagement.PlayerSquads(world).Select(s => RowOf(world, s)).ToList();
+        var rows = SquadManagement.PlayerSquads(world).Where(Manageable).Select(s => RowOf(world, s)).ToList();
         string? inspected = HomeKey(world, world.Player.InspectedBuilding ?? world.Player.OpenContainer) is { } key ? HomeName(world, key) : null;
         return new(rows, Hour(world), inspected);
     }
@@ -691,7 +697,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
     void Rebind(World world)
     {
         _rebind = false;
-        var squads = world.Players.Factions.SelectMany(f => SquadManagement.PlayerSquads(world, f)).ToArray();
+        var squads = world.Players.Factions.SelectMany(f => SquadManagement.PlayerSquads(world, f)).Where(Manageable).ToArray();
         var moved = new Dictionary<int, Plan>();
         foreach (var (id, plan) in _plans.OrderBy(p => p.Key))
         {
