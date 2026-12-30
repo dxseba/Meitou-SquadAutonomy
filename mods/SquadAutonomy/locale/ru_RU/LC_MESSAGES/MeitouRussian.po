@@ -1,0 +1,326 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "WRN: "
+msgstr "ВРН: "
+
+msgid "ERR: "
+msgstr "ЭРР: "
+
+msgid "Squad Autonomy "
+msgstr "Автономия отряда "
+
+msgid ": Autonomy enable"
+msgstr ": автономия включена"
+
+msgid ": Autonomy disable"
+msgstr ": автономия выключена"
+
+msgid "Buildings cleared"
+msgstr "Здания расчищены"
+
+msgid "No object selected!"
+msgstr "Никакой объект не выбран!"
+
+msgid "Select a building!"
+msgstr "Выберите здание!"
+
+msgid "Labour / Mining"
+msgstr "Трудовая деятельность / Горнодобывающая промышленность"
+
+msgid "Weapon Smith"
+msgstr "Оружейник"
+
+msgid "Armour Smith"
+msgstr "Бронник"
+
+msgid "Crossbow Smith"
+msgstr "Мастер арбалетов"
+
+msgid "Auto Machine"
+msgstr "Автоматическая машина"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Start Work Time"
+msgstr "Начало смены"
+
+msgid "End Work Time"
+msgstr "Конец смены"
+
+msgid "Allow Using Paid Beds"
+msgstr "Платные кровати"
+
+msgid "Gate Guard:"
+msgstr "Охрана ворот:"
+
+msgid "Stay Inside Gate"
+msgstr "Оставаться за воротами"
+
+msgid "Close Gate"
+msgstr "Закрывать ворота"
+
+msgid "Stats Used:"
+msgstr "Статистика используется:"
+
+msgid "(bigger number = higher priority, 0 = forbid)"
+msgstr "(Большое число = высший приоритет, 0 = запрет)"
+
+msgid "Set All"
+msgstr "Установить все"
+
+msgid "Set"
+msgstr "Набор"
+
+msgid "No squad selected/invalid squad"
+msgstr "Отборный/недействительный отряд"
+
+msgid "Squad Autonomy"
+msgstr "Автономия отряда"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Private clan plan. Replacing it resets the existing schedule."
+msgstr "План частного клана. Замена его сбрасывает существующий график."
+
+msgid "Replace with empty plan"
+msgstr "Заменить пустым планом"
+
+msgid "Queued. Resume the game to apply changes."
+msgstr "Очередь. Возобновить игру для внесения изменений."
+
+msgid "Paused. Changes will apply when the game resumes."
+msgstr "Пауза. Изменения вступят в силу после снятия паузы."
+
+msgid "Enable Autonomy to let the AI run this squad."
+msgstr "Позволить Автономии позволить ИИ управлять этим отрядом."
+
+msgid "Add an AI package."
+msgstr "Добавьте пакет AI."
+
+msgid "Enable Autonomy"
+msgstr "Автономия"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Queued until resume"
+msgstr "После снятия паузы"
+
+msgid "Running: "
+msgstr "Активно: "
+
+msgid "Home:"
+msgstr "Дом:"
+
+msgid "Work:"
+msgstr "Работа:"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Set Squad Home Building"
+msgstr "Назначить дом"
+
+msgid "Set Squad Work Building"
+msgstr "Место работы"
+
+msgid "Clear Buildings"
+msgstr "Сбросить"
+
+msgid "AI package"
+msgstr "Пакет ИИ"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Add AI Package"
+msgstr "Добавить пакет ИИ"
+
+msgid "Clear AI Packages"
+msgstr "Сбросить пакеты ИИ"
+
+msgid "Off-work package"
+msgstr "Пакет вне смены"
+
+msgid "Choose"
+msgstr "Выбрать"
+
+msgid "Rest Until Healed When Wounded"
+msgstr "Отдыхать до выздоровления"
+
+msgid "Allow Sleep Outside Work Hours"
+msgstr "Спать вне смены"
+
+msgid "Rest Health Threshold"
+msgstr "Порог отдыха"
+
+msgid "Healed Health Threshold"
+msgstr "Порог лечения"
+
+msgid "Combat"
+msgstr "Бой"
+
+msgid "Attack Enemies"
+msgstr "Атаковать врагов"
+
+msgid "Protect Allies"
+msgstr "Защищать союзников"
+
+msgid "Do Medic"
+msgstr "Лечить союзников"
+
+msgid "Rescue Downed Allies"
+msgstr "Спасать раненых"
+
+msgid "Man Turrets"
+msgstr "Занять турели"
+
+msgid "Listed"
+msgstr "перечисленный"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Configure squad autonomy"
+msgstr "Настройка автономности отряда"
+
+msgid "Auto sell"
+msgstr "Автопродажа"
+
+msgid "Shopping"
+msgstr "Покупки"
+
+msgid "Sell listed loose items at an open NPC shop. Never sells equipped gear, bags or stolen items."
+msgstr "Продавать предметы из списка при торговле с NPC. Надетое снаряжение, сумки и краденое не продаются."
+
+msgid "Sell list"
+msgstr "Список продаж"
+
+msgid "Exact item names or IDs separated by semicolons. Items on the shopping list are protected."
+msgstr "Введите точные названия или идентификаторы через точку с запятой. Предметы из списка покупок не продаются."
+
+msgid "Auto shopping"
+msgstr "Автозакупка"
+
+msgid "Restock autonomous customers at an open shop. Uses the normal trade price and inventory checks."
+msgstr "Пополнять запасы автономных персонажей при торговле по обычным ценам с учётом места в инвентаре."
+
+msgid "Shopping list"
+msgstr "Список покупок"
+
+msgid "Item names or record IDs separated by semicolons. Repeat to multiply the target. Example: Bread; Bread; Dried Meat"
+msgstr "Названия или идентификаторы через точку с запятой. Повторите запись для увеличения количества. Пример: Bread; Bread; Dried Meat"
+
+msgid "Units per item"
+msgstr "Количество каждого предмета"
+
+msgid "Stock per squad member"
+msgstr "Запас на каждого бойца"
+
+msgid "Multiply the shopping target by living player squad members. Purchases go to the trading customer."
+msgstr "Умножать количество на число живых бойцов отряда игрока. Покупки получает торгующий персонаж."
+
+msgid "Keep this many cats"
+msgstr "Неснижаемый запас катов"
+
+msgid "Show button on Mainbar"
+msgstr "Показывать кнопку на главной панели"
+
+msgid "Show AUT button on the Mainbar"
+msgstr "Показывать кнопку АВТ на главной панели"
+
+msgid "Show button in Squad screen"
+msgstr "Кнопка в окне отряда"
+
+msgid "Show AUT button in the Squad Management screen"
+msgstr "Показывать кнопку АВТ в окне управления отрядом"
+
+msgid "Lock button position"
+msgstr "Положение кнопки блокировки"
+
+msgid "LockPosition: off, drag the AUT button where you want it."
+msgstr "LockPosition: выключите, перетащите кнопку AUT туда, куда вы хотите."
+
+msgid "Button"
+msgstr "Кнопка"
+
+msgid "Button left"
+msgstr "Кнопка ушла"
+
+msgid "BtnLeft: the AUT button's left edge, a share of the screen width."
+msgstr "BtnLeft: левый край кнопки AUT, часть ширины экрана."
+
+msgid "Button top"
+msgstr "Кнопка сверху"
+
+msgid "BtnTop: the AUT button's top edge, a share of the screen height."
+msgstr "BtnTop: верхний край кнопки AUT, доля высоты экрана."
+
+msgid "Button Width"
+msgstr "Кнопка Width"
+
+msgid "Set the button width relative to the screen width"
+msgstr "Установите ширину кнопки относительно ширины экрана"
+
+msgid "Button Height"
+msgstr "Кнопка высота"
+
+msgid "Set the button height relative to the screen height"
+msgstr "Установите высоту кнопки относительно высоты экрана"
+
+msgid "Button Font Size"
+msgstr "Размер кнопочного шрифта"
+
+msgid "Set the button font size"
+msgstr "Установите размер шрифта кнопки"
+
+msgid "Enable logging"
+msgstr "Вести журнал"
+
+msgid "EnableLogging: write what the mod does to the mod log."
+msgstr "EnableLogging: напишите, что мод делает с журналом модов."
+
+msgid "Logging"
+msgstr "Журнал"
+
+msgid "Log Severity"
+msgstr "Уровень журнала"
+
+msgid "Select log severity level. Higher severity includes all lower ones."
+msgstr "Выберите уровень строгости журнала. Более высокая степень тяжести включает все более низкие."
+
+msgid "Allow Spam"
+msgstr "Подробный вывод"
+
+msgid "Allow logging spam."
+msgstr "Разрешить повторяющиеся записи в журнале."
+
+
+msgid "Show or change autonomy for the selected squad in co-op."
+msgstr "Показать или изменить автономию для выбранного отряда в кооперативе."
+
+msgid "No shared squad selected."
+msgstr "Общий отряд не выбран."
+
+msgid "Guard gate"
+msgstr "Охрана ворот"
+
+msgid "Guard building"
+msgstr "Охрана здания"
+
+msgid "Guard town"
+msgstr "Охрана города"

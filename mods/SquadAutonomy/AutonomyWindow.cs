@@ -311,7 +311,7 @@ sealed partial class AutonomyWindow(ModContext context, PackageList packages) : 
         var row = Row("aut-on");
         row.Children.Add(Label("aut-on-l", "Enable Autonomy", 140, _styles.Dim));
         row.Children.Add(Button("switch", squad.Autonomous ? "On" : "Off", 60, () => Switch(squad), selected: squad.Autonomous));
-        row.Children.Add(Label("aut-pkg", _queued.ContainsKey(squad.Id) ? "Queued until resume" : "Running: " + packages.NameOf(squad.Package), Width - 12 - 140 - 60 - 8, _styles.Text));
+        row.Children.Add(Label("aut-pkg", _queued.ContainsKey(squad.Id) ? "Queued until resume" : context.Tr("Running: ") + context.Tr(packages.NameOf(squad.Package)), Width - 12 - 140 - 60 - 8, _styles.Text));
         return row;
     }
 
@@ -356,7 +356,7 @@ sealed partial class AutonomyWindow(ModContext context, PackageList packages) : 
 
         int i = 0;
         foreach (var p in plan.Packages.OrderByDescending(p => p.Priority))
-            yield return Text($"aut-pk-{i++}", $"{title}{packages.NameOf(p.Id)} ({context.Tr("Priority")} {p.Priority})", _styles.Text);
+            yield return Text($"aut-pk-{i++}", $"{title}{context.Tr(packages.NameOf(p.Id))} ({context.Tr("Priority")} {p.Priority})", _styles.Text);
     }
 
     /// <summary>
@@ -395,7 +395,7 @@ sealed partial class AutonomyWindow(ModContext context, PackageList packages) : 
     {
         var row = Row("aut-rest");
         row.Children.Add(Label("aut-rest-l", "Off-work package", 140, _styles.Dim));
-        row.Children.Add(Label("aut-rest-v", packages.NameOf(plan.Rest), 360, _styles.Text));
+        row.Children.Add(Label("aut-rest-v", context.Tr(packages.NameOf(plan.Rest)), 360, _styles.Text));
         row.Children.Add(Button("rest.pick", "Choose", 90, () => (_pick, _page, _search) = (Pick.Rest, 0, "")));
         return row;
     }

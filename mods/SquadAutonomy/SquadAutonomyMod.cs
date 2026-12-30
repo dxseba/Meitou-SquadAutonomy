@@ -53,6 +53,7 @@ public sealed class SquadAutonomyMod : IMod
 
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         AddTranslations(context);
         s_data = context.Data;
         var autonomy = typeof(Meitou.Simulation.Ai.SquadAutonomy);

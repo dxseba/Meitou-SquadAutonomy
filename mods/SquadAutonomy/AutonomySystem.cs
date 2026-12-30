@@ -270,7 +270,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
         var town = world.Buildings.Towns.Where(t => t.Owner == squad.Faction)
             .Select(t => (Town: t, Distance: System.Numerics.Vector3.DistanceSquared(t.Position, pos)))
             .Where(x => x.Distance <= x.Town.Radius * x.Town.Radius).OrderBy(x => x.Distance).FirstOrDefault().Town;
-        if (town is null) { world.Post($"{squad.Name}: set a home building in your outpost for this assignment."); return; }
+        if (town is null) { world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{squad.Name}: для этого задания назначьте дом на своём аванпосте." : $"{squad.Name}: set a home building in your outpost for this assignment.")); return; }
 
         bool gateDuty = HasGateDuty(plan);
         var home = world.Buildings.All.Where(b => b.Complete && b.Owner == squad.Faction && b.Parent is null
@@ -279,7 +279,7 @@ sealed class AutonomySystem(string modId, PopulationData population, GameDatabas
             .OrderBy(b => System.Numerics.Vector3.DistanceSquared(b.Position, pos)).ThenBy(b => b.Id, StringComparer.Ordinal).FirstOrDefault();
         if (home is null) return;
         Send(world, squad, new SetSquadHome(squad.Id, home.Id) { Tick = world.Tick + 1 });
-        world.Post($"{squad.Name}: assigned a home in the current outpost for this assignment.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{squad.Name}: для этого задания назначен дом на текущем аванпосте." : $"{squad.Name}: assigned a home in the current outpost for this assignment."));
     }
 
 
