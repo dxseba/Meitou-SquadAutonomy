@@ -1,0 +1,10 @@
+{
+  "id": "dxseba.squadautonomy",
+  "apiVersion": 9,
+  "assemblies": [
+    "SquadAutonomy.dll"
+  ],
+  "entry": "Meitou.SquadAutonomy.SquadAutonomyMod",
+  "gameVersion": ">=0.46.2",
+  "version": "1.2.0"
+}

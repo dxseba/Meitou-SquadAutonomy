@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SquadAutonomy</AssemblyName>
+    <RootNamespace>Meitou.SquadAutonomy</RootNamespace>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <WorkshopModName>MeitouSquadAutonomy</WorkshopModName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MeitouClientRoot)src/Meitou.Game/Meitou.Game.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouClientRoot)src/Meitou.Simulation/Meitou.Simulation.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouClientRoot)src/Meitou.Core/Meitou.Core.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouClientRoot)src/Meitou.Data/Meitou.Data.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="meitou.json;README.md;packages.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/OverviewOverlay.cs" Link="OverviewOverlay.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Multiplayer/PortNetwork.cs" Link="Multiplayer/PortNetwork.cs" />
+  </ItemGroup>
+</Project>

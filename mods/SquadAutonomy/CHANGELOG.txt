@@ -1,0 +1,37 @@
+SquadAutonomy 1.2.0 - MeitouClient 0.59.2
+- Reduce idle sitting during assigned work and prevent automatic unloading of stolen gear. Add optional selling by list during NPC trade. Equipped items, stolen goods and bags are excluded.
+
+SquadAutonomy 1.1.4 - MeitouClient 0.55.1
+- Limit fallback town patrol during working hours while preserving explicitly assigned patrols.
+
+SquadAutonomy 1.1.3 - MeitouClient 0.51.0
+- Move the default AUT button away from town controls on small Meitou displays. Escape returns from a picker or closes the panel.
+
+SquadAutonomy 1.1.2 - MeitouClient 0.51.0
+- Suppress unsolicited shopping, exclude own shops and resolve building assignments via fixtures.
+
+Squad Autonomy 1.1.1 - Paused game controls
+Enable Autonomy and AI package selections now update immediately while paused. The window shows "Queued until resume" until the simulation resumes. Multiple edits to the same squad retain your earlier selections.
+Verified on MeitouClient 0.46.2 in single-player. Use matching versions on server and clients. Restart after updating. Updated source.zip included.
+
+SquadAutonomy 1.1.0 - MeitouClient 0.46.2 multiplayer preview
+Server checks squad permissions and routes orders to the correct faction. Shared co-op synchronizes AI plans. Free Clans shows your own squads and keeps plan details private. After reconnect, replacing a private plan resets its schedule. Keep the original mod enabled for custom jobs.
+Install matching builds on the server and all clients. Restart after updating. Updated source.zip included.
+
+SquadAutonomy - Meitou 0.45.0 follow-up
+Auto shopping now works for squads enabled by this mod without a saved AI plan. Open trade with the autonomous customer to restock.
+
+SquadAutonomy - Meitou 0.45.0 preview
+Assign a gate as work to guard it. Auto shopping buys listed goods during open trade for autonomous squads, respecting target quantities and cash reserve. Separate names with semicolons.
+
+MeitouSquadAutonomy - MeitouClient 0.37.0
+Rebuilt for MeitouClient 0.37.0 and updated the minimum client version. Assign a local outpost home for guard plans when none is set. Updated source.zip.
+
+MeitouSquadAutonomy - MeitouClient 0.29.0
+Rebuilt for MeitouClient 0.29.0 and updated the minimum client version. Updated source.zip.
+
+Squad Autonomy — MeitouClient 0.28.1
+Rebuilt SquadAutonomy.dll for MeitouClient 0.28.1. Requires 0.28.1 or later. Included the C# project and build instructions in source.zip.
+Labour at home now finds a finished home in an owned outpost when none is set. Improved panel spacing at high resolutions.
+
+This update was prepared with assistance from OpenAI Codex (GPT-6).
